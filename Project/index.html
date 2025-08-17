@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <style>
+    body{
+    height:100vh;
+    background-image:linear-gradient(
+      to right top,
+      #051937,
+      #004d7a,
+      #008793,
+      #00bf72,
+      #a8eb12
+    );
+
+    display :flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+    section {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    button:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.05);
+    }
+
+    h2 {
+      margin: 20px 0 10px;
+      font-weight: normal;
+    }
+
+    .copyCode {
+      margin-top: 10px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .copyCode:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <section>
+    <div>
+       <button id ="myButton">#051937</button>
+     <button id ="myButton2">#008793</button>
+
+    </div>
+    <h2>Welcome To Colors Gradient !</h2>
+  
+
+    <div class="copy code">
+      background-image: linear-gradient(to right,rgb(92,145,229) , rgb(152,63,198))
+    </div>
+   
+
+  </section>
+  <script>
+
+    let btn1=document.getElementById("myButton");
+    let btn2=document.getElementById("myButton2");
+    let copyDiv = document.querySelector(".copy.code");
+    let rgb1="#004773";
+    let rgb2="#54d542";
+
+    const hexValues =()=>{
+      let myHexValues="0123456789abcdef";
+      let colors = "#";
+      for(let i=0;i<6;i++){
+      colors=colors +   myHexValues[Math.floor(Math.random()*16)];
+      }
+      return colors;
+    };
+
+    const handleButton1=()=>{
+     
+       rgb1=hexValues();
+      console.log(rgb1);
+      btn1.innerText=rgb1;
+      document.body.style.backgroundImage =`linear-gradient(to right,${rgb1} , ${rgb2})`;
+      copyDiv.innerHTML=`background-image: linear-gradient(to right, ${rgb1} , ${rgb2});`
+    };
+
+
+    const handleButton2=()=>{
+     
+       rgb2=hexValues();
+      console.log(rgb2);
+      btn2.innerText=rgb2;
+       document.body.style.backgroundImage =`linear-gradient(to right,${rgb1} , ${rgb2})`;
+      copyDiv.innerHTML = ` background-image: linear-gradient(to right,${rgb1} , ${rgb2})`;
+    };
+
+
+    btn1.addEventListener("click", handleButton1);
+    btn2.addEventListener("click", handleButton2);
+    
+    // copyDiv.addEventListener('click' , () =>{
+    //   navigator.clipboard.writeText(copyDiv.innerText);
+    // });
+  </script>
+  
+</body>
+</html>
